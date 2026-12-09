@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The least allowed degree is one and the least feasible side count is three. The fixed upstream claim also covers degree zero.",
+      "clause": "degree-and-side-count",
+      "conclusion": "For each allowed degree the statement requires some side count with no maximizer in the corresponding class.",
+      "definitions": "The natural number index n in Lean describes exactly n+3 sides, encoding all feasible polygon side counts.",
+      "dependencies": "The target uses natural numbers from Mathlib and the upstream result quantifies all natural degrees with the same side indexing.",
+      "hypotheses": "The source uses natural degrees and distinguishes N0 for indices including zero on page 3. Positive degrees are faithful to that convention.",
+      "nonvacuity": "For any side count at least three a regular polygon can be scaled to unit area, so the comparison class is inhabited.",
+      "quantifiers": "The universal positive degree N precedes the existential side count, which may depend on N.",
+      "scope_and_credit": "The full degree-dependent assertion is Conjecture 2.1 of Kraus and Simanek. Theorem 2.2 in the paper handles degrees one and two for hexagons.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cyclic Fin indexing closes the chain and adjacent edge conditions include the final edge. Noncollinearity gives the usual genuine corners of an n-gon.",
+      "clause": "simple-polygon",
+      "conclusion": "The target models the admissible polygon regions including both convex and nonconvex simple polygons with their exact number of sides.",
+      "definitions": "IsSimplePolygon imposes nonadjacent edge disjointness, exact adjacent intersection at the common vertex, and noncollinearity of consecutive triples. IsPolygonRegion specifies the bounded connected open interior with that frontier.",
+      "dependencies": "The archived statement echo identifies the same IsSimplePolygon and IsPolygonRegion definitions in the PlanarFanPolynomialApproximation module used by the upstream claim.",
+      "hypotheses": "The source starts with a bounded simply connected Jordan region and considers all polygons for Conjecture 2.1. A simple closed polygonal chain encloses such an interior.",
+      "nonvacuity": "Nondegenerate regular polygons with n+3 vertices give simple Jordan boundaries, and scaling their interiors yields examples of area one.",
+      "quantifiers": "The vertex list is existentially chosen for each polygon, and its simplicity conditions quantify the cyclic vertex indices and edge pairs.",
+      "scope_and_credit": "The geometry specifies the ordinary simple polygon class implicit in the original question, whose inclusion of nonconvex polygons is confirmed by its contrast with Conjecture 1.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degree bound is non-strict and includes the zero polynomial with degree bottom. Squaring the nonnegative distance preserves the maximizer comparison.",
+      "clause": "squared-content",
+      "conclusion": "The infimum of squared errors gives the square of the distance to the degree-bounded polynomial space, precisely the paper’s rhoN.",
+      "definitions": "The complex conjugation ring endomorphism gives conjugate z, polynomial evaluation gives p(z), and the norm squared integrated over Ω gives the squared L2 error.",
+      "dependencies": "The formula uses Mathlib polynomial evaluation, complex conjugation, real norms and restricted Lebesgue integration. The archived upstream definition corresponds to this same expression.",
+      "hypotheses": "The bounded open planar region permits the square-integrable polynomial approximation used in the paper, and complex volume represents its area measure.",
+      "nonvacuity": "The zero polynomial belongs to every degreeLE subtype, and the squared errors are nonnegative with a finite zero-polynomial comparison on bounded regions.",
+      "quantifiers": "The infimum ranges over every complex polynomial with degree at most N, as expressed by the Polynomial.degreeLE subtype.",
+      "scope_and_credit": "Page 2 of Kraus and Simanek identifies rhoN as the square of the distance in L2 to the polynomial subspace. The two localized displays match that definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A finite supremum without attainment and an unbounded family both imply non-attainment. The source demands existence of a side count, with no requirement of sharpness.",
+      "clause": "area-and-nonattainment",
+      "conclusion": "The comparison rhoN N Q ≤ rhoN N P characterizes a maximizer P, and negating its existence expresses exactly the proposed non-attainment.",
+      "definitions": "Both candidates use the same simple-polygon predicate, the same plane Lebesgue volume, and the same squared polynomial content function.",
+      "dependencies": "The candidate solution applies the pinned result N after introducing the positive-degree premise. Its result type is the same non-attainment assertion for all Lean naturals.",
+      "hypotheses": "The two polygons have identical prescribed side count and unit area. Each may be convex or nonconvex, in accordance with the source question.",
+      "nonvacuity": "The archived proof record identifies an explicit nonempty unit-area star polygon family and unbounded rhoN for its chosen side count, supporting the nonvacuous conclusion.",
+      "quantifiers": "The outer negation covers existence of a candidate P satisfying admissibility and a comparison against every admissible Q of the same side index.",
+      "scope_and_credit": "The paper proves degree-one and degree-two hexagon cases. The TrureTuring result supplies a sufficient side count for all degrees, and the minimal side count remains outside this target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a9bba2060b6c93608f24936e6255f98d3ec054b62d89a13cbbde7a7f2fac75c4",
+  "repository": "lean4human/L4H-20261209-225452-951E-KrausSimanekPolynomialContentNoMaximizer",
+  "reviewer_operation": "site-review-Q_qDlhpx9PHKU-c9g0pWvk52Fz1hDrTZfKIXRDf5LAQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete conjecture and definition in the pinned arXiv text agree with the frozen README and Lean target, including all quantifiers, the polygon class, unit area, squared approximation error and non-attainment. The decoded bilingual publication request matches the accepted response and the supplied KaTeX formulas. The clauses cover the mathematical obligations, and the author and prior-result attribution follow the original paper and fixed declaration.",
+  "source_digest": "ccaa63618eaec49a34df986b3e7a5a730ad865a36e6c4bbad78ba3114eb876f4",
+  "target_id": "proposition"
+}

@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-225452-951E-KrausSimanekPolynomialContentNoMaximizer",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $N$, there exists an integer $n\\ge 3$ such that $\\rho_N$ has no maximizer among all simple planar $n$-gons of area $1$. The comparison class includes both convex and nonconvex polygons.",
+          "title": "Kraus–Simanek Conjecture 2.1 on non-attainment of Bergman polynomial content",
+          "value": "The conjecture asks whether fixing the area and a degree-dependent number of sides can still leave the polynomial approximation error without a maximizer."
+        },
+        "zh": {
+          "statement": "对每个正整数 $N$，都存在整数 $n\\ge 3$，使得 $\\rho_N$ 在所有面积为 $1$ 的平面简单 $n$ 边形中没有最大值点。比较范围包含凸多边形和非凸多边形。",
+          "title": "Kraus–Simanek 关于 Bergman 多项式含量无最大值的猜想 2.1",
+          "value": "此猜想问，在固定面积和依赖于逼近次数的边数后，多项式逼近误差是否仍可能不取到最大值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Adam Kraus",
+          "Brian Simanek"
+        ],
+        "locator": "§2, Conjecture 2.1 (p. 3). The definition of ρ_N is in §1 (p. 2).",
+        "path": "README.md",
+        "prior_credit": "Kraus and Simanek posed Conjecture 2.1 and proved the cases N = 1 and N = 2 for hexagons in Theorem 2.2. TrureTuring’s fixed Lean declaration proves the full non-attainment conjecture and also covers N = 0.",
+        "revision": "8248c4c41d22f498610ce49110cd2ca80c3bb3e6",
+        "sha256": "ccaa63618eaec49a34df986b3e7a5a730ad865a36e6c4bbad78ba3114eb876f4"
+      },
+      "state": "preparing",
+      "target_digest": "050f0c737522b8357949b0de44a0d058ed45d9b0071c14a61eeb00372e3b76c7"
+    }
+  }
 }

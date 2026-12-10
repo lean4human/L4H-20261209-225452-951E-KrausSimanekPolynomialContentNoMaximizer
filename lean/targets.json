@@ -24,6 +24,30 @@
           "value": "此猜想问，在固定面积和依赖于逼近次数的边数后，多项式逼近误差是否仍可能不取到最大值。"
         }
       },
+      "review": {
+        "boundary_cases": "Degree one and triangular side count are permitted by the target. The upstream result includes degree zero and constructs a sufficient side count.",
+        "correspondence": {
+          "conclusion": "Negate existence of an admissible polygon whose rhoN is at least every admissible polygon value for the same degree and side count.",
+          "correspondence": "The n+3 indexing covers all possible polygon side counts and the positive N premise matches the paper’s distinction between N and N0. The target retains the full non-attainment quantifiers.",
+          "definitions": "Use simple polygonal Jordan regions and the squared L2 distance from conjugation to the complex polynomial space of degree at most N.",
+          "hypotheses": "Positive integer degree, at least three sides, bounded connected open polygonal interior, and unit planar area govern both candidate and comparison.",
+          "reviewer": "site-review-Q_qDlhpx9PHKU-c9g0pWvk52Fz1hDrTZfKIXRDf5LAQ",
+          "scope": "Conjecture 2.1, its definition on page 2, and the pinned upstream result as applicable to that specific frozen target.",
+          "source_statement": "Conjecture 2.1 of arXiv:2309.16450v1 asks for a degree-dependent side count among whose unit-area polygons rhoN has no maximizer."
+        },
+        "dependencies": "The target uses Mathlib. The proof imports the pinned upstream module, whose result has the matching claim. The archived statement echo records the definition correspondence for the imported dependency.",
+        "domains": "Natural degrees and side indices, complex planar regions and polynomial coefficients, real-valued squared approximation errors, and planar Lebesgue area.",
+        "evidence": {
+          "audit_sha256": "5e2fc1f65f5ec0ee0b3b741de7bf514eb13947adf03340cba161802f5df09f59",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a9bba2060b6c93608f24936e6255f98d3ec054b62d89a13cbbde7a7f2fac75c4"
+        },
+        "nonvacuity": "Regular polygons of every feasible side count can be rescaled to area one, and the archive records actual unit-area star polygons witnessing unboundedness for each degree.",
+        "preparer": "site-publication-8248c4c41d22f498610ce49110cd2ca80c3bb3e6",
+        "reviewer": "site-review-Q_qDlhpx9PHKU-c9g0pWvk52Fz1hDrTZfKIXRDf5LAQ",
+        "source_sha256": "ccaa63618eaec49a34df986b3e7a5a730ad865a36e6c4bbad78ba3114eb876f4",
+        "target_digest": "050f0c737522b8357949b0de44a0d058ed45d9b0071c14a61eeb00372e3b76c7"
+      },
       "source": {
         "authors": [
           "Adam Kraus",
@@ -35,7 +59,7 @@
         "revision": "8248c4c41d22f498610ce49110cd2ca80c3bb3e6",
         "sha256": "ccaa63618eaec49a34df986b3e7a5a730ad865a36e6c4bbad78ba3114eb876f4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "050f0c737522b8357949b0de44a0d058ed45d9b0071c14a61eeb00372e3b76c7"
     }
   }

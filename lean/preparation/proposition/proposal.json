@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $N$, there exists an integer $n\\ge 3$",
+      "id": "degree-and-side-count",
+      "lean_fragment": "∀ N : ℕ, 0 < N → ∃ n : ℕ, ¬ ∃ P : Set ℂ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An $n$-gon is the bounded open region enclosed by a simple closed polygonal chain of $n$ sides in $\\mathbb C$. Nonadjacent edges are disjoint, adjacent edges meet at their common vertex only, and consecutive triples of vertices are noncollinear.",
+      "id": "simple-polygon",
+      "lean_fragment": "∃ v : Fin (n + 3) → ℂ, KrausSimanek.IsSimplePolygon v ∧ IsOpen Ω ∧ IsConnected Ω ∧\n    Bornology.IsBounded Ω ∧ frontier Ω = (⟨v⟩ : Polygon ℂ (n + 3)).boundary ℝ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\rho_N(\\Omega)=\\inf_{p\\in\\mathbb C[z],\\ \\deg p\\le N}\\int_\\Omega |\\overline z-p(z)|^2\\,dA(z).\n$$\nThe infimum includes the zero polynomial.",
+      "id": "squared-content",
+      "lean_fragment": "⨅ p : Polynomial.degreeLE ℂ (N : WithBot ℕ),\n    ∫ z in Ω, ‖(starRingEnd ℂ) z - (p : Polynomial ℂ).eval z‖ ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\rho_N$ has no maximizer among all simple planar $n$-gons of area $1$. The comparison class includes both convex and nonconvex polygons.",
+      "id": "area-and-nonattainment",
+      "lean_fragment": "¬ ∃ P : Set ℂ,\n    KrausSimanek.IsPolygonRegion n P ∧ volume P = 1 ∧\n      ∀ Q : Set ℂ, KrausSimanek.IsPolygonRegion n Q → volume Q = 1 →\n        KrausSimanek.rhoN N Q ≤ KrausSimanek.rhoN N P",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8248c4c41d22f498610ce49110cd2ca80c3bb3e6",
+  "reading": {
+    "en": {
+      "contribution": "The formalization covers each positive degree and every competing unit-area simple polygon with the chosen side count, preserving the original maximizer quantifiers.",
+      "credit": "Adam Kraus and Brian Simanek pose Conjecture 2.1 and prove the hexagon cases of degrees one and two in Theorem 2.2. TrureTuring supplies the pinned all-degree formal proof.",
+      "motivation": "The paper studies the squared Bergman N-polynomial content on unit-area polygons and asks whether a degree-dependent side count can prevent attainment of a maximum.",
+      "statement": "For every positive integer $N$, there exists an integer $n\\ge 3$ such that $\\rho_N$ has no maximizer among all simple planar $n$-gons of area $1$. The comparison class includes both convex and nonconvex polygons.",
+      "title": "Kraus–Simanek Conjecture 2.1 on non-attainment of Bergman polynomial content"
+    },
+    "zh": {
+      "contribution": "形式化涵盖每个正整数次数和选定边数下的所有单位面积简单多边形，完整保留原猜想的最大值点量词。",
+      "credit": "Adam Kraus 与 Brian Simanek 提出猜想 2.1，并在定理 2.2 证明次数一和二的六边形情形。固定的 TrureTuring 声明提供全次数形式化证明。",
+      "motivation": "论文研究单位面积多边形上的 Bergman 多项式含量平方，并询问依赖逼近次数的边数是否会使最大值无法取得。",
+      "statement": "对每个正整数 $N$，都存在整数 $n\\ge 3$，使得 $\\rho_N$ 在所有面积为 $1$ 的平面简单 $n$ 边形中没有最大值点。比较范围包含凸多边形和非凸多边形。",
+      "title": "Kraus–Simanek 关于 Bergman 多项式含量无最大值的猜想 2.1"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-225452-951E-KrausSimanekPolynomialContentNoMaximizer",
+  "review_scope": {
+    "boundary_cases": "Degree one and triangular side count are permitted by the target. The upstream result includes degree zero and constructs a sufficient side count.",
+    "correspondence": {
+      "conclusion": "Negate existence of an admissible polygon whose rhoN is at least every admissible polygon value for the same degree and side count.",
+      "correspondence": "The n+3 indexing covers all possible polygon side counts and the positive N premise matches the paper’s distinction between N and N0. The target retains the full non-attainment quantifiers.",
+      "definitions": "Use simple polygonal Jordan regions and the squared L2 distance from conjugation to the complex polynomial space of degree at most N.",
+      "hypotheses": "Positive integer degree, at least three sides, bounded connected open polygonal interior, and unit planar area govern both candidate and comparison.",
+      "reviewer": "site-review-Q_qDlhpx9PHKU-c9g0pWvk52Fz1hDrTZfKIXRDf5LAQ",
+      "scope": "Conjecture 2.1, its definition on page 2, and the pinned upstream result as applicable to that specific frozen target.",
+      "source_statement": "Conjecture 2.1 of arXiv:2309.16450v1 asks for a degree-dependent side count among whose unit-area polygons rhoN has no maximizer."
+    },
+    "dependencies": "The target uses Mathlib. The proof imports the pinned upstream module, whose result has the matching claim. The archived statement echo records the definition correspondence for the imported dependency.",
+    "domains": "Natural degrees and side indices, complex planar regions and polynomial coefficients, real-valued squared approximation errors, and planar Lebesgue area.",
+    "nonvacuity": "Regular polygons of every feasible side count can be rescaled to area one, and the archive records actual unit-area star polygons witnessing unboundedness for each degree.",
+    "preparer": "site-publication-8248c4c41d22f498610ce49110cd2ca80c3bb3e6",
+    "reviewer": "site-review-Q_qDlhpx9PHKU-c9g0pWvk52Fz1hDrTZfKIXRDf5LAQ",
+    "source_sha256": "ccaa63618eaec49a34df986b3e7a5a730ad865a36e6c4bbad78ba3114eb876f4",
+    "target_digest": "050f0c737522b8357949b0de44a0d058ed45d9b0071c14a61eeb00372e3b76c7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Adam Kraus",
+      "Brian Simanek"
+    ],
+    "locator": "§2, Conjecture 2.1 (p. 3). The definition of ρ_N is in §1 (p. 2).",
+    "path": "README.md",
+    "prior_credit": "Kraus and Simanek posed Conjecture 2.1 and proved the cases N = 1 and N = 2 for hexagons in Theorem 2.2. TrureTuring’s fixed Lean declaration proves the full non-attainment conjecture and also covers N = 0.",
+    "revision": "8248c4c41d22f498610ce49110cd2ca80c3bb3e6",
+    "sha256": "ccaa63618eaec49a34df986b3e7a5a730ad865a36e6c4bbad78ba3114eb876f4"
+  },
+  "source_digest": "ccaa63618eaec49a34df986b3e7a5a730ad865a36e6c4bbad78ba3114eb876f4",
+  "sources": {
+    "README.md": {
+      "sha256": "ccaa63618eaec49a34df986b3e7a5a730ad865a36e6c4bbad78ba3114eb876f4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Set MeasureTheory\n\n/-- A simple polygon with exactly n + 3 sides, indexed cyclically. -/\ndef KrausSimanek.IsSimplePolygon {n : ℕ} (v : Fin (n + 3) → ℂ) : Prop :=\n  (∀ i j : Fin (n + 3), i ≠ j → j ≠ i + 1 → i ≠ j + 1 →\n    Disjoint (segment ℝ (v i) (v (i + 1))) (segment ℝ (v j) (v (j + 1)))) ∧\n  (∀ i : Fin (n + 3),\n    segment ℝ (v i) (v (i + 1)) ∩ segment ℝ (v (i + 1)) (v (i + 2)) = {v (i + 1)}) ∧\n  (∀ i : Fin (n + 3), ¬ Collinear ℝ {v i, v (i + 1), v (i + 2)})\n\n/-- The bounded open region enclosed by a simple polygon. -/\ndef KrausSimanek.IsPolygonRegion (n : ℕ) (Ω : Set ℂ) : Prop :=\n  ∃ v : Fin (n + 3) → ℂ, KrausSimanek.IsSimplePolygon v ∧ IsOpen Ω ∧ IsConnected Ω ∧\n    Bornology.IsBounded Ω ∧ frontier Ω = (⟨v⟩ : Polygon ℂ (n + 3)).boundary ℝ\n\n/-- The square of the L² distance from complex conjugation to polynomials of degree at most N. -/\nnoncomputable def KrausSimanek.rhoN (N : ℕ) (Ω : Set ℂ) : ℝ :=\n  ⨅ p : Polynomial.degreeLE ℂ (N : WithBot ℕ),\n    ∫ z in Ω, ‖(starRingEnd ℂ) z - (p : Polynomial ℂ).eval z‖ ^ 2\n\n/-- Kraus–Simanek Conjecture 2.1, with positive N and side count n + 3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ N : ℕ, 0 < N → ∃ n : ℕ, ¬ ∃ P : Set ℂ,\n    KrausSimanek.IsPolygonRegion n P ∧ volume P = 1 ∧\n      ∀ Q : Set ℂ, KrausSimanek.IsPolygonRegion n Q → volume Q = 1 →\n        KrausSimanek.rhoN N Q ≤ KrausSimanek.rhoN N P\n",
+    "state": "preparing",
+    "target_digest": "050f0c737522b8357949b0de44a0d058ed45d9b0071c14a61eeb00372e3b76c7"
+  },
+  "target_id": "proposition"
+}
